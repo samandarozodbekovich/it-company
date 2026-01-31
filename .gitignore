@@ -1,0 +1,37 @@
+# Virtual environment
+.venv/
+
+# Environment variables
+.env
+
+# Database
+db.sqlite3
+
+# Django static files collected via collectstatic
+/staticfiles/
+/static_root/
+
+# Media uploads (user uploaded content)
+media/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE / editor files
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Coverage reports
+htmlcov/
+.coverage

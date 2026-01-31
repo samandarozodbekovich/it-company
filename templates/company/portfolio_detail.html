@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Portfolio Detail{% endblock %}
+
+{% block content %}
+<main>
+
+  <!-- ===== Portfolio Detail Start ===== -->
+  <section class="gj qp gr hj rp hr">
+    <div class="bb ze ki xn 2xl:ud-px-0">
+      <div class="tc sf yo zf kq">
+        <div class="ro">
+          <div class="animate_top rounded-md shadow-solid-13 bg-white dark:bg-blacksection border border-stroke dark:border-strokedark p-7.5 md:p-10">
+
+            {% if portfolio.image %}
+              <img src="{{ portfolio.image.url }}" alt="Portfolio" />
+            {% endif %}
+
+            <h2 class="ek vj 2xl:ud-text-title-lg kk wm nb gb">{{ portfolio.title }}</h2>
+
+            <ul class="tc uf cg 2xl:ud-gap-15 fb">
+              <li><span class="rc kk wm">Author:</span> {{ portfolio.client_name }}</li>
+              <li><span class="rc kk wm">Published On:</span> {{ portfolio.created_at }}</li>
+            </ul>
+
+            <p>{{ portfolio.description }}</p>
+
+            <!-- ===== Reviews ===== -->
+            <hr class="my-10">
+            <h3 class="ek vj kk wm mb-6">Reviews</h3>
+
+            {% for review in reviews %}
+              <div class="mb-6 p-5 rounded-lg border border-stroke dark:border-strokedark bg-gray-50 dark:bg-gray-900">
+                <div class="flex justify-between items-center mb-2">
+                  <strong class="kk wm">{{ review.user.username }}</strong>
+                  <span class="text-yellow-500">⭐ {{ review.rating }}/5</span>
+                </div>
+
+                <p class="rc">{{ review.comment }}</p>
+
+                {% if review.user == request.user %}
+                  <p class="mt-2 text-sm text-green-600">
+                    Bu sizning review’ingiz
+                  </p>
+                {% endif %}
+              </div>
+            {% empty %}
+              <p class="rc">Hozircha review yo‘q.</p>
+            {% endfor %}
+
+            <!-- ===== REVIEW FORM (CREATE / EDIT) ===== -->
+            <hr class="my-10">
+            <h3 class="ek vj kk wm mb-4">
+              {% if user_review %}
+                Review’ni tahrirlash
+              {% else %}
+                Review qoldirish
+              {% endif %}
+            </h3>
+
+            {% if messages %}
+              {% for message in messages %}
+                <div class="mb-4 p-3 rounded-lg
+                  {% if message.tags == 'error' %}
+                    bg-red-100 text-red-700
+                  {% else %}
+                    bg-green-100 text-green-700
+                  {% endif %}">
+                  {{ message }}
+                </div>
+              {% endfor %}
+            {% endif %}
+
+            {% if user.is_authenticated %}
+              <form method="post" class="space-y-4">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit"
+                  class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition-all">
+                  {% if user_review %}
+                    Update Review
+                  {% else %}
+                    Submit Review
+                  {% endif %}
+                </button>
+                <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center" style="margin-left: 50px; padding-bottom: 50px;">
+                {% if user_review %}
+                  <a href="{% url 'feedbacks:review_delete' user_review.pk %}"
+                    class="vc ek kk hh rg ol il cm gi hi text-center bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg">
+                    delete review 
+                  </a>
+                  {% endif %}
+                </div>
+              </form>
+            {% else %}
+              <p>
+                Review qoldirish uchun
+                <a href="{% url 'signin' %}" class="text-blue-500 underline">tizimga kiring</a>.
+              </p>
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== Portfolio Detail End ===== -->
+
+  <!-- ===== ACTION BUTTONS ===== -->
+  <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center" style="margin-left: 50px; padding-bottom: 50px;">
+    {% if user.is_staff or user.is_superuser %}
+      <a href="{% url 'company:portfolio_create' %}"
+         class="vc ek kk hh rg ol il cm gi hi text-center bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg">
+        Create Portfolio
+      </a>
+
+      <a href="{% url 'company:portfolio_edit' portfolio.pk %}"
+         class="vc ek kk hh rg ol il cm gi hi text-center bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg">
+        Edit Portfolio
+      </a>
+
+      <a href="{% url 'company:portfolio_delete' portfolio.pk %}"
+         class="vc ek kk hh rg ol il cm gi hi text-center bg-gray-200 dark:bg-gray-800 px-4 py-2 rounded-lg">
+        Delete Portfolio
+      </a>
+    {% endif %}
+
+    <a href="{% url 'company:portfolio' %}"
+       class="vc ek kk hh rg ol il cm gi hi text-center bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg">
+      Back to Portfolios
+    </a>
+  </div>
+
+</main>
+{% endblock %}

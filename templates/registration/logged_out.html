@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Logout{% endblock %}
+
+{% block content %}
+<section class="bb ze ki xn py-20" style="margin-top: 100px; margin-bottom: 50px;">
+  <div class="vd ro to/2 tc sf rn gg">
+    <div class="bg-white dark:bg-gray-900 p-8 rounded-xl shadow-lg text-center">
+
+      <h2 class="fk vj zp pr lk ac mb-4">
+        You have been logged out
+      </h2>
+
+      <p class="lk mb-6">
+        You have successfully signed out of your account.
+      </p>
+
+      <div class="flex gap-4 justify-center">
+        <a href="{% url 'users:home' %}"
+           class="vc ek kk hh rg ol il cm gi hi">
+          Back to Home
+        </a>
+        <a href="{% url 'users:signin' %}"
+           class="vc ek kk hh rg ol il cm gi hi">
+          Sign In Again
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

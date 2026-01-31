@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Blog Single{% endblock %}
+
+{% block content %}
+
+  <main>
+    <!-- ===== Blog Single Start ===== -->
+    <section class="gj qp gr hj rp hr">
+      <div class="bb ze ki xn 2xl:ud-px-0">
+        <div class="tc sf yo zf kq">
+          <div class="ro">
+            <div
+              class="animate_top rounded-md shadow-solid-13 bg-white dark:bg-blacksection border border-stroke dark:border-strokedark p-7.5 md:p-10">
+              {% if team_member.photo %}
+                <img class="w-full" src="{{ team_member.photo.url }}" alt="{{ team_member.full_name }}">
+              {% else %}
+                <img class="w-full" src="{% static 'images/placeholder.png' %}" alt="No image">
+              {% endif %}
+
+              <h2 class="ek vj 2xl:ud-text-title-lg kk wm nb gb">{{ team_member.full_name }}</h2>
+
+              <ul class="tc uf cg 2xl:ud-gap-15 fb">
+                <li><span class="rc kk wm">Position: </span>{{ team_member.position }}</li>
+                <li><span class="rc kk wm">email: </span>{{ team_member.email }}</li>
+              </ul>
+
+              <p>
+                {{ team_member.bio }}    
+              </p>
+        </div>
+      </div>
+    </section>
+    <!-- ===== Blog Single End ===== -->
+
+      <div class="bb ye i z-10 ki xn dr">
+        <div class="tc uf sn tn un gg">
+          <div class="animate_right bf">
+            <a href="{% url 'company:team_members' %}" class="vc ek kk hh rg ol il cm gi hi" style="margin-bottom: 20px; color: white; background-color: #2563eb; padding: 10px 15px; border-radius: 5px; text-decoration: none; ">
+              Go Back
+            </a>
+          </div>
+          <a href="{% url 'company:team_member_edit' team_member.pk %}" class="vc hh/[0.15] rg lk gh ml il gi hi" 
+                 style="background-color: rgba(239, 68, 68, 0.1); color: #ef4">
+                <span class="tc wf ag">
+                  <svg class="th vm ul" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14.348 14.849c-.469.469-1.229.469-1.697 0l-2.651-3.030-2.651 3.029c-.469.469-1.228.469-1.697 0-.469-.469-.469-1.229 0-1.697l2.758-3.15-2.759-3.152c-.469-.469-.469-1.228 0-1.697.469-.469 1.228-.469 1.697 0l2.652 3.031 2.651-3.031c.469-.469 1.228-.469 1.697 0 .469.469.469 1.229 0 1.697l-2.758 3.152 2.758 3.15c ."/>469.469.469 1.229 0 1.698z" fill="currentColor"/>
+                  </svg>
+                  Edit
+                </span>
+              </a>
+              <a href="{% url 'company:team_member_delete' team_member.pk %}" class="vc hh/[0.15] rg lk gh ml il gi hi" 
+                 style="background-color: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                <span class="tc wf ag">
+                  <svg class="th vm ul" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14.348 14.849c-.469.469-1.229.469-1.697 0l-2.651-3.030-2.651 3.029c-.469.469-1.228.469-1.697 0-.469-.469-.469-1.229 0-1.697l2.758-3.15-2.759-3.152c-.469-.469-.469-1.228 0-1.697.469-.469 1.228-.469 1.697 0l2.652 3.031 2.651-3.031c.469-.469 1.228-.469 1.697 0 .469.469.469 1.229 0 1.697l-2.758 3.152 2.758 3.15c.469.469.469 1.229 0 1.698z" fill="currentColor"/>
+                  </svg>
+                  Delete
+                </span>
+              </a>
+        </div>
+        
+      </div>
+
+  </main>
+
+{% endblock content %}

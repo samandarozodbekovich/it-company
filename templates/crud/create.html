@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create {{ model_name }}{% endblock %}
+
+{% block content %}
+
+<main>
+
+  <!-- ===== Page Header ===== -->
+  <div style="margin-left: 80px; margin-top: 100px">
+    <h1 class="fk vj zp or kk wm wb">
+      Create {{ model_name }}
+    </h1>
+    <p class="fq">
+      Fill in the form below to create a new {{ model_name|lower }}.
+      Fields marked with <span class="mk">*</span> are required.
+    </p>
+  </div>
+
+  <!-- ===== Form Section ===== -->
+  <div class="bb ze ki xn wq">
+    <div class="tc wf gg qq">
+
+      <div class="animate_right w-full">
+        <form method="post"
+              enctype="multipart/form-data"
+              class="vk sg hh sm yh tq i pg">
+
+          {% csrf_token %}
+
+          <!-- ===== Success Messages ===== -->
+          {% if messages %}
+            <div class="i hh rm sg vk xm bi qj mb"
+                 style="background-color: rgba(74, 222, 128, 0.1);">
+              <div class="tc sf rn tn un zf dp">
+                {% for message in messages %}
+                  <p class="ac" style="color:#22c55e;">✓ {{ message }}</p>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          <!-- ===== Non-field Errors ===== -->
+          {% if form.non_field_errors %}
+            <div class="i hh rm sg vk xm bi qj mb">
+              <div class="tc sf rn tn un zf dp">
+                <h4 class="ek tj ml il kk wm xl eq lb mk">Form Errors</h4>
+                {% for error in form.non_field_errors %}
+                  <p class="ac mk">• {{ error }}</p>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          <!-- ===== Fields ===== -->
+          <div class="tc sf yo ap zf ep qb">
+
+            {% for field in form %}
+
+              {# ===== Image / File field (full width) ===== #}
+              {% if field.name == 'photo' or field.name == 'image' %}
+                <div class="vd w-full mb">
+
+                  <label class="rc ac kk wm" for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                    {% if field.field.required %}
+                      <span class="mk">*</span>
+                    {% endif %}
+                  </label>
+
+                  <div class="vd ph sg zk xm _g ch pm hm dm dn em pl/50 mi rc be dd rg i gh ua">
+                    {{ field }}
+                    <svg class="th om" width="25" height="25" viewBox="0 0 25 25"
+                         fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12.5 2V14M2 12.5H23"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"/>
+                    </svg>
+                    <p class="ac">Click to upload file</p>
+                  </div>
+
+                  {% if field.help_text %}
+                    <small class="rc ac sc">{{ field.help_text|safe }}</small>
+                  {% endif %}
+
+                  {% if field.errors %}
+                    <div class="tc sf yo ap zf ep mk">
+                      {% for error in field.errors %}
+                        <p class="ac mk">• {{ error }}</p>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+
+              {# ===== Regular fields (half width) ===== #}
+              {% else %}
+                <div class="vd to/2 mb">
+
+                  <label class="rc ac kk wm" for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                    {% if field.field.required %}
+                      <span class="mk">*</span>
+                    {% endif %}
+                  </label>
+
+                  {{ field }}
+
+                  {% if field.help_text %}
+                    <small class="rc ac sc">{{ field.help_text|safe }}</small>
+                  {% endif %}
+
+                  {% if field.errors %}
+                    <div class="tc sf yo ap zf ep mk">
+                      {% for error in field.errors %}
+                        <p class="ac mk">• {{ error }}</p>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+
+            {% endfor %}
+
+          </div>
+
+          <!-- ===== Actions ===== -->
+          <div class="tc sf yo wf xf ag jq i pb">
+
+            <button type="submit" class="vc rg lk gh ml il hi gi _l">
+              <span class="tc wf ag">
+                <svg class="th vm ul" width="20" height="20"
+                     viewBox="0 0 20 20" fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2 10h16" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round"/>
+                  <path d="M10 2v16" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Create
+              </span>
+            </button>
+
+            <a href="{{ request.META.HTTP_REFERER|default:'/' }}"
+               class="vc ek rg lk gh sl ml il gi hi">
+              Cancel
+            </a>
+
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- ===== Form Field Styling ===== -->
+<style>
+  form textarea,
+  form input[type="text"],
+  form input[type="email"],
+  form input[type="password"],
+  form input[type="number"],
+  form input[type="url"],
+  form input[type="file"],
+  form select {
+    @apply vd ph sg zk xm _g ch pm hm dm dn em pl/50 xi mi;
+  }
+
+  form textarea {
+    @apply ci;
+  }
+
+  form input[type="checkbox"] {
+    @apply pf vd yc uk h r za ab;
+  }
+
+  form label {
+    @apply rc ac kk wm;
+  }
+
+  form p {
+    @apply mb;
+  }
+
+  form ul {
+    @apply tc sf yo;
+  }
+
+  form ul li {
+    @apply mb;
+  }
+</style>
+
+{% endblock %}

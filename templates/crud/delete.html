@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Delete Confirmation{% endblock %}
+
+{% block content %}
+
+<main>
+
+  <!-- ===== Delete Section Start ===== -->
+  <div style="margin-left: 80px; margin-top: 100px">
+        <h1 class="fk vj zp or kk wm wb">Delete {{ model_name }}</h1>
+        <p class="fq">
+            Please confirm that you want to delete this item. This action cannot be undone.
+        </p>
+    </div>
+
+  <!-- ===== Confirmation Section Start ===== -->
+  <section class="i pg ji gp uq 2xl:ud-py-35">
+    <div class="bb ze ki xn wq">
+      <div class="tc wf gg qq">
+        <!-- Left Side - Warning Visual -->
+        <div class="animate_left xc gn gg jn/2 i">
+          <div class="i hh rm sg vk xm bi qj mb" style="background-color: rgba(239, 68, 68, 0.1); border-left: 4px solid #ef4444;">
+            <span class="rc je md/2 gh xg h q r" style="background-color: rgba(239, 68, 68, 0.2);"></span>
+            
+            <div class="tc sf rn tn un zf dp">
+              <div class="tc wf ag">
+                <svg class="th vm ul mb" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 2C10.06 2 2 10.06 2 20s8.06 18 18 18 18-8.06 18-18S29.94 2 20 2zm1 13h-2v10h2V15zm0 12h-2v2h2v-2z" fill="#ef4444"/>
+                </svg>
+                <div>
+                  <h4 class="ek tj ml il kk wm xl eq lb" style="color: #ef4444;">Warning: Permanent Deletion</h4>
+                  <p class="ac" style="color: #dc2626;">
+                    Once deleted, this item cannot be recovered. Please make sure you want to proceed.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <img src="{% static 'images/shape-05.svg' %}" alt="Shape" class="h -ud-left-5 x" />
+            <img src="{% static 'images/about-01.png' %}" alt="About" class="ib" />
+          </div>
+        </div>
+
+        <!-- Right Side - Confirmation -->
+        <div class="animate_right jn/2">
+          <!-- Item Details -->
+          <div class="vk sg hh sm yh tq i pg mb">
+            <h4 class="ek yj mk gb mb">{{ model_name }} Details</h4>
+            
+            <div class="tc sf yo ap zf ep">
+              <div class="vd w-full mb">
+                <p class="ac sb">
+                  <strong>ID:</strong> {{ object.pk }}
+                </p>
+              </div>
+
+              {% if object.title %}
+                <div class="vd w-full mb">
+                  <p class="ac sb">
+                    <strong>Title:</strong> {{ object.title }}
+                  </p>
+                </div>
+              {% endif %}
+
+              {% if object.name %}
+                <div class="vd w-full mb">
+                  <p class="ac sb">
+                    <strong>Name:</strong> {{ object.name }}
+                  </p>
+                </div>
+              {% endif %}
+
+              {% if object.full_name %}
+                <div class="vd w-full mb">
+                  <p class="ac sb">
+                    <strong>Full Name:</strong> {{ object.full_name }}
+                  </p>
+                </div>
+              {% endif %}
+
+              {% if object.description %}
+                <div class="vd w-full mb">
+                  <p class="ac sb">
+                    <strong>Description:</strong> {{ object.description|truncatewords:20 }}
+                  </p>
+                </div>
+              {% endif %}
+
+              {% if object.bio %}
+                <div class="vd w-full mb">
+                  <p class="ac sb">
+                    <strong>Bio:</strong> {{ object.bio|truncatewords:20 }}
+                  </p>
+                </div>
+              {% endif %}
+
+              {% if object.client_name %}
+                <div class="vd w-full mb">
+                  <p class="ac sb">
+                    <strong>Client:</strong> {{ object.client_name }}
+                  </p>
+                </div>
+              {% endif %}
+
+              {% if object.created_at %}
+                <div class="vd w-full mb">
+                  <p class="ac sb">
+                    <strong>Created:</strong> {{ object.created_at|date:"d/m/Y H:i" }}
+                  </p>
+                </div>
+              {% endif %}
+
+              {% if object.updated_at %}
+                <div class="vd w-full mb">
+                  <p class="ac sb">
+                    <strong>Last Updated:</strong> {{ object.updated_at|date:"d/m/Y H:i" }}
+                  </p>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Confirmation Form -->
+          <div class="vk sg hh sm yh tq i pg">
+            <h4 class="ek yj mk gb mb">Are you sure?</h4>
+            <p class="uo mb">
+              Click "Permanently Delete" button to confirm deletion. This action cannot be undone.
+            </p>
+
+            <form method="post" class="tc sf yo ap zf ep">
+              {% csrf_token %}
+
+              <!-- Action Buttons -->
+              <div class="tc sf yo wf xf ag jq i pb">
+                <button 
+                  type="submit" 
+                  class="vc rg lk gh ml il hi gi _l" 
+                  style="background-color: #ef4444;">
+                  <span class="tc wf ag">
+                    <svg class="th vm ul" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M14.348 14.849c-.469.469-1.229.469-1.697 0l-2.651-3.030-2.651 3.029c-.469.469-1.228.469-1.697 0-.469-.469-.469-1.229 0-1.697l2.758-3.15-2.759-3.152c-.469-.469-.469-1.228 0-1.697.469-.469 1.228-.469 1.697 0l2.652 3.031 2.651-3.031c.469-.469 1.228-.469 1.697 0 .469.469.469 1.229 0 1.697l-2.758 3.152 2.758 3.15c.469.469.469 1.229 0 1.698z" fill="currentColor"/>
+                    </svg>
+                    Permanently Delete
+                  </span>
+                </button>
+
+                <!-- Dynamic Back URL based on model -->
+                 {% with model_name_lower=model_name_lower %}  
+                  {% if model_name_lower == 'teamember' %}
+                    <a href="{% url 'company:team_members' %}" class="vc ek rg lk gh sl ml il gi hi">
+                  {% elif model_name_lower == 'portfolio' %}
+                    <a href="{% url 'company:portfolio' %}" class="vc ek rg lk gh sl ml il gi hi">
+                  {% elif model_name_lower == 'service' %}
+                    <a href="{% url 'company:services' %}" class="vc ek rg lk gh sl ml il gi hi">
+                  {% else %}
+                    <a href="{{ request.META.HTTP_REFERER|default:'/' }}" class="vc ek rg lk gh sl ml il gi hi">
+                  {% endif %}
+                    <span class="tc wf ag">
+                      <svg class="th vm ul" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 0C4.5 0 0 4.5 0 10s4.5 10 10 10 10-4.5 10-10S15.5 0 10 0zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9H7v2h6.5z" fill="currentColor"/>
+                      </svg>
+                      Cancel
+                    </span>
+                  </a>
+                {% endwith %}
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== Confirmation Section End ===== -->
+
+</main>
+
+{% endblock %}

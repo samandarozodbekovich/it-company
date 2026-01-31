@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Edit Item{% endblock %}
+
+{% block content %}
+
+<main>
+  <!-- ===== Edit Section Start ===== -->
+
+    <div style="margin-left: 80px; margin-top: 100px">
+        <h1 class="fk vj zp or kk wm wb">Edit {{ model_name }}</h1>
+        <p class="fq">
+            Update the information below to modify the selected item. All fields marked with * are required.
+        </p>
+    </div>
+      
+
+  <!-- ===== Form Section Start ===== -->
+    <div class="bb ze ki xn wq">
+      <div class="tc wf gg qq">
+        <!-- Left Side - Preview/Current Data -->
+        <div class="animate_left xc gn gg jn/2 i">
+          <div class="i hh rm sg vk xm bi qj mb">
+            <span class="rc je md/2 gh xg h q r"></span>
+            <span class="rc je md/2 mh yg h q p"></span>
+            
+            <div class="fb">
+              <h4 class="ek yj mk gb">Item Information</h4>
+              <div class="uo">
+                {% if object.title %}
+                  <p><strong>Title:</strong> {{ object.title }}</p>
+                {% elif object.name %}
+                  <p><strong>Name:</strong> {{ object.name }}</p>
+                {% elif object.full_name %}
+                  <p><strong>Full Name:</strong> {{ object.full_name }}</p>
+                {% endif %}
+
+                {% if object.description %}
+                  <p><strong>Description:</strong> {{ object.description|truncatewords:15 }}</p>
+                {% elif object.bio %}
+                  <p><strong>Bio:</strong> {{ object.bio|truncatewords:15 }}</p>
+                {% endif %}
+
+                {% if object.position %}
+                  <p><strong>Position:</strong> {{ object.position }}</p>
+                {% endif %}
+
+                {% if object.client_name %}
+                  <p><strong>Client:</strong> {{ object.client_name }}</p>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="fb">
+              <h4 class="ek yj mk gb mb">Last Modified</h4>
+              <p class="ac">
+                {% if object.updated_at %}
+                  {{ object.updated_at|date:"d/m/Y H:i" }}
+                {% else %}
+                  Recently created
+                {% endif %}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side - Form -->
+        <div class="animate_right jn/2">
+          <form method="post" enctype="multipart/form-data" class="vk sg hh sm yh tq i pg">
+            {% csrf_token %}
+
+            <!-- Success Message -->
+            {% if messages %}
+              <div class="i hh rm sg vk xm bi qj mb" style="background-color: rgba(74, 222, 128, 0.1);">
+                <div class="tc sf rn tn un zf dp">
+                  {% for message in messages %}
+                    <p class="ac" style="color: #22c55e;">✓ {{ message }}</p>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+
+            <!-- Error Messages -->
+            {% if form.non_field_errors %}
+              <div class="i hh rm sg vk xm bi qj mb">
+                <span class="rc je md/2 gh xg h q r"></span>
+                <div class="tc sf rn tn un zf dp">
+                  <h4 class="ek tj ml il kk wm xl eq lb mk">Form Errors:</h4>
+                  {% for error in form.non_field_errors %}
+                    <p class="ac mk">• {{ error }}</p>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+
+            <!-- Form Fields Container -->
+            <div class="tc sf yo ap zf ep qb">
+              {% for field in form %}
+                <!-- Photo/Image Field - Full Width -->
+                {% if field.name == 'photo' %}
+                  <div class="vd w-full mb">
+                    
+                    <!-- Label -->
+                    {% if field.label %}
+                      <label class="rc ac kk wm" for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                        {% if field.field.required %}<span class="mk">*</span>{% endif %}
+                      </label>
+                    {% endif %}
+
+                    <!-- Current Photo Preview -->
+                    {% if object.photo %}
+                      <div class="i hh/40 mb mb">
+                        <img src="{{ object.photo.url }}" alt="{{ object }}" class="vd w-full h-full ob" />
+                      </div>
+                      <p class="ac sb mb">Current photo - Upload new one to change</p>
+                    {% endif %}
+
+                    <!-- File Input with Icon -->
+                    <div class="vd ph sg zk xm _g ch pm hm dm dn em pl/50 mi rc be dd rg i gh ua">
+                      {{ field }}
+                      <svg class="th om" width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12.5 2V14M2 12.5H23M12.5 23C7.81 23 4 19.19 4 14.5C4 9.81 7.81 6 12.5 6C17.19 6 21 9.81 21 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      </svg>
+                      <p class="ac">Click to upload new photo</p>
+                    </div>
+
+                    <!-- Help Text -->
+                    {% if field.help_text %}
+                      <small class="rc ac sc">{{ field.help_text|safe }}</small>
+                    {% endif %}
+
+                    <!-- Field Errors -->
+                    {% if field.errors %}
+                      <div class="tc sf yo ap zf ep mk">
+                        {% for error in field.errors %}
+                          <p class="ac mk">• {{ error }}</p>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                  </div>
+
+                <!-- Regular Fields - Half Width (to/2) -->
+                {% else %}
+                  <div class="vd to/2 mb">
+                    
+                    <!-- Label -->
+                    {% if field.label %}
+                      <label class="rc ac kk wm" for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                        {% if field.field.required %}<span class="mk">*</span>{% endif %}
+                      </label>
+                    {% endif %}
+
+                    <!-- Field Render -->
+                    {{ field }}
+
+                    <!-- Help Text -->
+                    {% if field.help_text %}
+                      <small class="rc ac sc">{{ field.help_text|safe }}</small>
+                    {% endif %}
+
+                    <!-- Field Errors -->
+                    {% if field.errors %}
+                      <div class="tc sf yo ap zf ep mk">
+                        {% for error in field.errors %}
+                          <p class="ac mk">• {{ error }}</p>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+
+            <!-- Form Actions -->
+            <div class="tc sf yo wf xf ag jq i pb">
+              <button type="submit" class="vc rg lk gh ml il hi gi _l">
+                <span class="tc wf ag">
+                  <svg class="th vm ul" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17.5 3H2.5V17H17.5V3ZM15 5V15H5V5H15ZM6 6H14V14H6V6Z" fill="currentColor"/>
+                  </svg>
+                  Save Changes
+                </span>
+              </button>
+
+              <a href="{{ request.META.HTTP_REFERER|default:'/' }}" class="vc ek rg lk gh sl ml il gi hi">
+                <span class="tc wf ag">
+                  <svg class="th vm ul" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 0C4.5 0 0 4.5 0 10s4.5 10 10 10 10-4.5 10-10S15.5 0 10 0zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9H7v2h6.5z" fill="currentColor"/>
+                  </svg>
+                  Cancel
+                </span>
+              </a>
+
+              <!-- Dynamic Delete URL based on model -->
+              {% with model_name_lower=model_name_lower %}  
+                {% if model_name_lower == 'teamember' %}
+                  <a href="{% url 'company:team_member_delete' object.pk %}" class="vc hh/[0.15] rg lk gh ml il gi hi" 
+                     style="background-color: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                {% elif model_name_lower == 'portfolio' %}
+                  <a href="{% url 'company:portfolio_delete' object.pk %}" class="vc hh/[0.15] rg lk gh ml il gi hi" 
+                     style="background-color: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                {% elif model_name_lower == 'service' %}
+                  <a href="{% url 'company:service_delete' object.pk %}" class="vc hh/[0.15] rg lk gh ml il gi hi" 
+                     style="background-color: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                {% elif model_name_lower == 'review' %}
+                  <a href="{% url 'company:review_delete' object.pk %}" class="vc hh/[0.15] rg lk gh ml il gi hi" 
+                     style="background-color: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                {% endif %}
+                  <span class="tc wf ag">
+                    <svg class="th vm ul" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M14.348 14.849c-.469.469-1.229.469-1.697 0l-2.651-3.030-2.651 3.029c-.469.469-1.228.469-1.697 0-.469-.469-.469-1.229 0-1.697l2.758-3.15-2.759-3.152c-.469-.469-.469-1.228 0-1.697.469-.469 1.228-.469 1.697 0l2.652 3.031 2.651-3.031c.469-.469 1.228-.469 1.697 0 .469.469.469 1.229 0 1.697l-2.758 3.152 2.758 3.15c.469.469.469 1.229 0 1.698z" fill="currentColor"/>
+                    </svg>
+                    Delete
+                  </span>
+                </a>
+              {% endwith %}
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  <!-- ===== Form Section End ===== -->
+
+</main>
+
+<!-- CSS for form fields styling -->
+<style>
+  form textarea,
+  form input[type="text"],
+  form input[type="email"],
+  form input[type="password"],
+  form input[type="number"],
+  form input[type="url"],
+  form input[type="file"],
+  form select {
+    @apply vd ph sg zk xm _g ch pm hm dm dn em pl/50 xi mi;
+  }
+
+  form textarea {
+    @apply ci;
+  }
+
+  form input[type="checkbox"] {
+    @apply pf vd yc uk h r za ab;
+  }
+
+  form input[type="file"] {
+    @apply mi rc be dd rg i gh ua;
+  }
+
+  form label {
+    @apply rc ac kk wm;
+  }
+
+  form p {
+    @apply mb;
+  }
+
+  form ul {
+    @apply tc sf yo;
+  }
+
+  form ul li {
+    @apply mb;
+  }
+</style>
+
+{% endblock %}

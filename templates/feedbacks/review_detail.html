@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Review Detail{% endblock %}
+
+{% block content %}
+
+<main>
+  <!-- ===== Review Detail Start ===== -->
+  <section class="gj qp gr hj rp hr">
+    <div class="bb ze ki xn 2xl:ud-px-0">
+      <div class="tc sf yo zf kq">
+        <div class="ro">
+          <div
+            class="animate_top rounded-md shadow-solid-13 bg-white dark:bg-blacksection border border-stroke dark:border-strokedark p-7.5 md:p-10">
+
+            <h2 class="ek vj 2xl:ud-text-title-lg kk wm nb gb">
+              Review Details
+            </h2>
+
+            <ul class="tc uf cg 2xl:ud-gap-15 fb mt-4">
+              {% if review.user_id %}
+              <li>
+                <span class="rc kk wm">User:</span>
+                {{ review.user_id.username }}
+              </li>
+              {% endif %}
+
+              {% if review.service_id %}
+              <li>
+                <span class="rc kk wm">Service:</span>
+                {{ review.service_id }}
+              </li>
+              {% endif %}
+
+              {% if review.rating %}
+              <li>
+                <span class="rc kk wm">Rating:</span>
+                {{ review.rating }} / 5
+              </li>
+              {% endif %}
+
+              <li>
+                <span class="rc kk wm">Created At:</span>
+                {{ review.created_at }}
+              </li>
+            </ul>
+
+            {% if review.comment %}
+            <p class="mt-6">
+              {{ review.comment }}
+            </p>
+            {% else %}
+            <p class="mt-6 italic text-gray-500">
+              No comment provided.
+            </p>
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== Review Detail End ===== -->
+
+  <!-- ===== Action Buttons ===== -->
+  <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center"
+       style="margin-left: 50px; padding-bottom: 50px;">
+
+    {% if user.is_staff or user.is_superuser %}
+
+      <a href="{% url 'company:review_create' %}"
+         class="vc ek kk hh rg ol il cm gi hi text-center
+                bg-blue-500 hover:bg-blue-600 text-white
+                px-4 py-2 rounded-lg transition-all">
+        Create Review
+      </a>
+
+      <a href="{% url 'company:review_edit' review.pk %}"
+         class="vc ek kk hh rg ol il cm gi hi text-center
+                bg-green-500 hover:bg-green-600 text-white
+                px-4 py-2 rounded-lg transition-all">
+        Edit Review
+      </a>
+
+      <a href="{% url 'company:review_delete' review.pk %}"
+         class="vc ek kk hh rg ol il cm gi hi text-center
+                bg-gray-200 dark:bg-gray-800
+                px-4 py-2 rounded-lg
+                hover:bg-gray-300 dark:hover:bg-gray-700 transition-all">
+        Delete Review
+      </a>
+
+    {% endif %}
+
+    <a href="{% url 'company:review_list' %}"
+       class="vc ek kk hh rg ol il cm gi hi text-center
+              bg-red-500 hover:bg-red-600 text-white
+              px-4 py-2 rounded-lg transition-all">
+      Back to Reviews
+    </a>
+  </div>
+
+</main>
+
+{% endblock content %}
